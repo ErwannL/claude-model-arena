@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le passage</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  #wrap { position: relative; width: 1920px; height: 1080px; }
+  canvas { display: block; }
+  .cap {
+    position: absolute; left: 0; right: 0; text-align: center; color: #e9edf3;
+    font-family: 'Inter', 'DejaVu Sans', sans-serif; font-weight: 300;
+    letter-spacing: 0.42em; text-transform: uppercase; opacity: 0; pointer-events: none;
+  }
+  #where { bottom: 168px; font-size: 22px; }
+  #title { top: 50%; transform: translateY(-50%); font-size: 54px; font-weight: 200; letter-spacing: 0.7em; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./three/build/three.module.js",
+  "three/addons/": "./three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="where" class="cap">Route du col &nbsp;·&nbsp; 23 h 47</div>
+  <div id="title" class="cap">Le passage</div>
+</div>
+<script type="module" src="./film.js"></script>
+</body>
+</html>
