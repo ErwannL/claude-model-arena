@@ -1,0 +1,8 @@
+{
+  "name": "cinematique-1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "La route de l'aube - cinématique 30 s en WebGL2 procédural",
+  "type": "module",
+  "dependencies": { "puppeteer-core": "^23.0.0" }
+}
