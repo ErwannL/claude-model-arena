@@ -1,0 +1,46 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-opus-5-5",
+  "effort": "high",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "f13784d"
+  },
+  "thread": "Run high Opus 5.5 n1",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSUtTybnkcaLxzvqAPuhcvNx",
+  "session_id": "session_0134j7sTFVaNUuRRne7oe8TP",
+  "statut": "ok",
+  "debut": "2026-12-16T14:40:39Z",
+  "fin": "2026-12-16T15:56:24Z",
+  "duree_totale_s": 4545,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": {
+    "input": 158,
+    "output": 170282,
+    "cache_read": 16250708,
+    "cache_write": 260775,
+    "total": 16681923,
+    "source": "fiche de session, relevée à la fin du film, avant le dépôt"
+  },
+  "equivalent_api_usd": 8.74604807,
+  "lignes_de_code": 1868,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt, fin = dernier message du participant sur le film ; le dépôt dans le repo est exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort vérifié dans la fiche de session (effort_level identique).",
+    "Historique de session (list_events) : mémoire vide au début (memory_list à 14:40:44Z) ; dossier partagé listé à 14:40:45Z, ne contenant que uploads/ ; ensuite seul accès à son propre dossier de livraison. Aucun autre accès mémoire, pas de compaction de contexte : la note technique d'un autre run présente en mémoire de 15:20:47Z à environ 15:42Z n'a pas été vue."
+  ]
+}

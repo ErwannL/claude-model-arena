@@ -19,6 +19,7 @@ Le temps et l'équivalent API restent hors de la note.
 | Fable 5.2 | medium | 1 | ok | 1097 | 683 | 30,0 s · 1920x1080 · 30 i/s | 1 376 560 | 4,14 | [video.mp4](fable-5.2/medium/run-1/video.mp4) | | | | | | |
 | Haiku 5.5 | high | 1 | ok | 899 | 1016 | 30,0 s · 1920x1080 · 30 i/s | 4 897 323 | 0,53 | [video.mp4](haiku-5.5/high/run-1/video.mp4) | | | | | | |
 | Sonnet 5.5 | high | 1 | ok | 3415 | 2502 | 30,0 s · 1920x1080 · 30 i/s | 32 093 281 | 7,45 | [video.mp4](sonnet-5.5/high/run-1/video.mp4) ³ | | | | | | |
+| Opus 5.5 | high | 1 | ok | 4545 | 1868 | 30,0 s · 1920x1080 · 30 i/s | 16 681 923 | 8,75 | [video.mp4](opus-5.5/high/run-1/video.mp4) | | | | | | |
 | Fable 5.2 | high | 1 | ok | 3917 | 1812 | 30,0 s · 1920x1080 · 30 i/s | 15 334 495 | 16,15 | [video.mp4](fable-5.2/high/run-1/video.mp4) | | | | | | |
 
 ² Run refait : le premier Sonnet 5.5 low run-1 avait consulté le dossier partagé du projet.
@@ -41,4 +42,5 @@ Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 | Fable 5.2 | medium | 1/3 | 1097 | |
 | Haiku 5.5 | high | 1/3 | 899 | |
 | Sonnet 5.5 | high | 1/3 | 3415 | |
+| Opus 5.5 | high | 1/3 | 4545 | |
 | Fable 5.2 | high | 1/3 | 3917 | |
