@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Dernière lumière — cinématique 3D</title>
+<style>html,body{margin:0;background:#000;height:100%;overflow:hidden}canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;margin:auto}</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head>
+<body><script type="module">
+import {init,renderFrame,FPS,DUR} from './scene.js';
+const q=new URLSearchParams(location.search);
+await init(document.body);
+window.renderFrame=renderFrame; window.ready=true;
+if(!q.has('capture')){const t0=performance.now();const loop=()=>{const f=Math.floor(((performance.now()-t0)/1000*FPS))%(DUR*FPS);renderFrame(f);requestAnimationFrame(loop)};loop();}
+</script></body></html>
