@@ -24,7 +24,7 @@
     "total": 1376560,
     "source": "fiche de session (external_metadata.usage)"
   },
-  "cout_usd": 4.14139335,
+  "equivalent_api_usd": 4.14139335,
   "lignes_de_code": 683,
   "video": {
     "duree_s": 30.0,
@@ -39,6 +39,7 @@
     "debut = envoi du prompt (message racine du thread), fin = dernier message du participant.",
     "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
     "effort : bloc lancé comme low, mais la fiche de session indique effort_level=medium ; compté comme medium run-1 sur décision d'Erwann.",
-    "Branche d'origine supprimée après intégration dans main."
+    "Branche d'origine supprimée après intégration dans main.",
+    "Ce run avait accès à une partie des règles du comparatif (repo du comparatif attaché, consignes de dépôt, mémoire du projet)."
   ]
 }

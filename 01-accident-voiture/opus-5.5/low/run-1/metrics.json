@@ -26,7 +26,7 @@
     "total": 1212160,
     "source": "fiche de session, relevée à la fin du film, avant le dépôt"
   },
-  "cout_usd": 1.17729317,
+  "equivalent_api_usd": 1.17729317,
   "lignes_de_code": 511,
   "video": {
     "duree_s": 30.0,

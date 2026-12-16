@@ -16,7 +16,7 @@ Chaque test a son dossier, avec le prompt (`PROMPT.md`), un récapitulatif des m
 
 ## Classement général
 
-Notation à l'aveugle, sur 100 (impact /30, mise en scène /25, qualité visuelle /20, crédibilité /15, originalité /10). Le temps et le coût restent hors de la note.
+Notation à l'aveugle, sur 100 (impact /30, mise en scène /25, qualité visuelle /20, crédibilité /15, originalité /10). Le temps et l'équivalent API restent hors de la note.
 
 | Rang | Modèle | Effort | 01 – Accident de voiture | Moyenne |
 |---|---|---|---|---|

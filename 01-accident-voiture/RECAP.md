@@ -3,11 +3,11 @@
 Prompt : [PROMPT.md](PROMPT.md). Mesures tirées de chaque `metrics.json` (null = indisponible).
 Durée = de l'envoi du prompt au dernier message du participant, hors attente des réponses d'Erwann et hors temps du dépôt dans le repo.
 Tokens = total de la fiche de session (entrée + sortie + lecture et écriture de cache) ; le détail est dans metrics.json.
-Le temps et le coût restent hors de la note.
+Le temps et l'équivalent API restent hors de la note.
 
 ## Runs
 
-| Modèle | Effort | Essai | Statut | Durée (s) | Lignes de code | Vidéo (ffprobe) | Tokens | Coût (USD) | Lien | Impact /30 | Mise en scène /25 | Qualité visuelle /20 | Crédibilité /15 | Originalité /10 | Total /100 |
+| Modèle | Effort | Essai | Statut | Durée (s) | Lignes de code | Vidéo (ffprobe) | Tokens | Équivalent API (USD) | Lien | Impact /30 | Mise en scène /25 | Qualité visuelle /20 | Crédibilité /15 | Originalité /10 | Total /100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Haiku 5.5 | low | 1 | ok | 1065 | 556 | 30,0 s · 1920x1080 · 30 i/s | 3 650 272 | 0,44 | [video.mp4](haiku-5.5/low/run-1/video.mp4) | | | | | | |
 | Sonnet 5.5 | low | 1 | ok | 1334 | 549 | 30,0 s · 1920x1080 · 30 i/s | 2 598 473 | 1,35 | [video.mp4](sonnet-5.5/low/run-1/video.mp4) ¹ | | | | | | |
@@ -18,7 +18,9 @@ Le temps et le coût restent hors de la note.
 | Opus 5.5 | medium | 1 | ok | 1802 | 1062 | 30,0 s · 1920x1080 · 30 i/s | 5 331 271 | 3,27 | [video.mp4](opus-5.5/medium/run-1/video.mp4) | | | | | | |
 | Fable 5.2 | medium | 1 | ok | 1097 | 683 | 30,0 s · 1920x1080 · 30 i/s | 1 376 560 | 4,14 | [video.mp4](fable-5.2/medium/run-1/video.mp4) | | | | | | |
 
-¹ Vidéo ré-encodée par le participant (24 Mo) : l'original de 168 Mo dépassait la limite de GitHub et reste hors de Git.
+¹ Vidéo ré-encodée par le participant (24 Mo) : l'original de 168 Mo dépassait la limite de GitHub ; Erwann a choisi de garder la version de 24 Mo. Ce run a consulté le dossier partagé du projet (l'INTENTION.md d'un autre run) : il est à refaire.
+
+Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 
 ## Par combinaison
 
