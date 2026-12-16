@@ -1,0 +1,47 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-sonnet-5-5",
+  "effort": "low",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "479085b"
+  },
+  "thread": "Run low Sonnet 5.5 n1 bis",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSJDDmt5DJinb7ChyquJVjvP",
+  "session_id": "session_0134j7sVaabZPES71cFYXb14",
+  "statut": "ok",
+  "debut": "2026-12-16T14:40:29Z",
+  "fin": "2026-12-16T15:13:44Z",
+  "duree_totale_s": 1995,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": {
+    "input": 59,
+    "output": 129730,
+    "cache_read": 5423696,
+    "cache_write": 184096,
+    "total": 5737581,
+    "source": "fiche de session, relevée à la fin du film, avant le dépôt"
+  },
+  "equivalent_api_usd": 2.57796337,
+  "lignes_de_code": 971,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt, fin = dernier message du participant sur le film ; le dépôt dans le repo est exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort vérifié dans la fiche de session (effort_level identique).",
+    "Run refait : le premier Sonnet 5.5 low run-1 (session_0134j7sV7MzdXo22bEwWK37X, commit 5ff21bc) était invalide, il avait consulté le dossier partagé du projet.",
+    "Vérifié dans l'historique de session : mémoire du projet vide à 14:40:33Z ; seul accès au dossier partagé hors de son propre dossier cinematic/ : un ls à 14:49:15Z qui ne montrait que cinematic/ et uploads/."
+  ]
+}
