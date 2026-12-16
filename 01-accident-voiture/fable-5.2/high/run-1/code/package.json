@@ -1,0 +1,17 @@
+{
+  "name": "le-sapin",
+  "version": "1.0.0",
+  "description": "Cinématique 3D procédurale de 30 secondes",
+  "scripts": {
+    "render": "node render.mjs --out frames",
+    "audio": "node audio.mjs audio.wav"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer-core": "^26.2.0",
+    "three": "^0.187.0"
+  },
+  "private": true
+}
