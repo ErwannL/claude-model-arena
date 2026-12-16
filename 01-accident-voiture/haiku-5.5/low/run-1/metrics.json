@@ -1,0 +1,38 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-haiku-5-5",
+  "effort": "low",
+  "effort_session_enregistre": "medium",
+  "essai": 1,
+  "branche_origine": "dernier-virage",
+  "commit_origine": "9e3a183",
+  "thread": "Run essai 1 low Haiku 5.5 (titre affiché : Create 3D car crash cinematic)",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSHfSh5ZDcopsnBhHcBmEeWe",
+  "session_id": "session_0134j7sU95ejuUendGgp9Dr8",
+  "statut": "ok",
+  "debut": "2026-12-16T10:24:04Z",
+  "fin": "2026-12-16T10:38:57Z",
+  "duree_totale_s": 853,
+  "attente_reponses_erwann_s": 40,
+  "attente_detail": "question du participant (dépôt de push) à 10:37:49Z, réponse d'Erwann à 10:38:29Z",
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": null,
+  "cout_usd": null,
+  "lignes_de_code": 646,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt (message racine du thread), fin = dernier message du participant.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort : le bloc était prévu en low, mais la fiche de session indique effort_level=medium.",
+    "Le participant a posé une question (dépôt où pousser) ; la ligne de push du bloc 1 ne nommait pas le dépôt."
+  ]
+}
