@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>loading</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  #wrap{position:relative;width:1920px;height:1080px}
+  canvas{display:block;width:1920px;height:1080px}
+  #stamp{position:absolute;left:96px;bottom:84px;font:300 30px/1 "DejaVu Sans Mono","Liberation Mono",monospace;letter-spacing:6px;color:rgba(255,236,214,.92);text-shadow:0 0 14px rgba(0,0,0,.6);opacity:0;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="wrap"><canvas id="c" width="1920" height="1080"></canvas><div id="stamp"></div></div>
+<script type="module" src="/src/main.js"></script></body></html>
