@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le virage de la brume</title>
+<style>
+html,body{margin:0;padding:0;background:#000;width:1920px;height:1080px;overflow:hidden}
+#c{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+#vig{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5) 100%)}
+#fade{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000;opacity:1;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="vig"></div>
+<div id="fade"></div>
+<script>
+"use strict";
+/* Le virage de la brume : 30 s, WebGL brut, tout généré par ce fichier. */
+const W=1920,H=1080,FPS=30,NF=900,DT=1/FPS;
+
+// ---------- utilitaires ----------
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const mix3=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)];
+const mul3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const addv=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k];
+const norm3=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const hash2=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h);};
+const vnoise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);const a=hash2(xi,yi),b=hash2(xi+1,yi),c=hash2(xi,yi+1),d=hash2(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;};
+const fbm=(x,y)=>{let s=0,a=0.5,f=1;for(let i=0;i<5;i++){s+=a*vnoise(x*f,y*f);f*=2.03;a*=0.5;}return s;};
+const flick=f=>{const h=Math.sin(f*12.9898)*43758.5453;return h-Math.floor(h);};
+
+// ---------- matrices (colonnes) ----------
+function persp(fovy,asp,n,f){const t=1/Math.tan(fovy/2);return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0];}
+function lookAt(e,c,up){const z=norm3(addv(e,c,-1));const x=norm3(cross(up,z));const y=cross(z,x);
+  return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0,
+    -(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]), -(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]), -(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]), 1];}
+function mm(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
+function m3(A,B){const C=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C;}
+// rotation : Ry(yaw)*Rz(pitch)*Rx(roll). L'avant local +x devient (cos yaw, 0, -sin yaw).
+function rot3(yaw,pitch,roll){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
+  return m3(m3([cy,0,sy,0,1,0,-sy,0,cy],[cp,-sp,0,sp,cp,0,0,0,1]),[1,0,0,0,cr,-sr,0,sr,cr]);}
+const fwdOf=s=>[Math.cos(s.yaw),0,-Math.sin(s.yaw)];
+const rightOf=s=>{const f=fwdOf(s);return [-f[2],0,f[0]];};
+
+// ---------- route, relief ----------
+const ROAD_HALF=3.6;
+const RC=x=>26*Math.sin(x*0.009)+7*Math.sin(x*0.027+0.6);
+const RCd=x=>26*0.009*Math.cos(x*0.009)+7*0.027*Math.cos(x*0.027+0.6);
+const RY=x=>2.5*Math.sin(x*0.011)+1.2*Math.sin(x*0.037+1.3);
+// d<0 : versant de montagne (gauche). d>0 : à-pic vers la gorge (droite).
+function terrainY(x,z){
+  const d=z-RC(x), ry=RY(x), ad=Math.abs(d);
+  let y=d<0 ? ry+Math.min(60,Math.pow(Math.max(0,-d-ROAD_HALF),1.25)*0.55)
+            : ry-Math.min(30,Math.pow(Math.max(0,d-ROAD_HALF),1.15)*0.9);
+  const k=sm(ROAD_HALF,ROAD_HALF+2.5,ad);
+  y=ry+(y-ry)*k;
+  y+=((fbm(x*0.045,z*0.045)-0.5)*5+(vnoise(x*0.2,z*0.2)-0.5)*0.6)*k;
+  return y;
+}
+
+// ---------- géométrie ----------
+class Mesh{
+  constructor(){this.v=[];}
+  tri(a,b,c,col,glow,ref){
+    const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+    let flip=false;
+    if(ref==='up') flip=ny<0;
+    else if(ref){const cx=(a[0]+b[0]+c[0])/3-ref[0],cy=(a[1]+b[1]+c[1])/3-ref[1],cz=(a[2]+b[2]+c[2])/3-ref[2];flip=(nx*cx+ny*cy+nz*cz)<0;}
+    if(flip){nx=-nx;ny=-ny;nz=-nz;}
+    const V=this.v;
+    for(const p of [a,b,c]) V.push(p[0],p[1],p[2],nx,ny,nz,col[0],col[1],col[2],glow);
+  }
+  quad(a,b,c,d,col,glow,ref){this.tri(a,b,c,col,glow,ref);this.tri(a,c,d,col,glow,ref);}
+}
+function obb(M,c,ax,ay,az,h,col,glow,ref){
+  const P=(sx,sy,sz)=>[0,1,2].map(i=>c[i]+ax[i]*sx*h[0]+ay[i]*sy*h[1]+az[i]*sz*h[2]);
+  const faces=[
+    [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]],
+    [[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],
+    [[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]];
+  for(const f of faces){const p=f.map(q=>P(q[0],q[1],q[2]));M.quad(p[0],p[1],p[2],p[3],col,glow,ref||c);}
+}
+function cone(M,x,y,z,r,h,seg,col){
+  const ap=[x,y+h,z],ref=[x,y+h*0.5,z];
+  for(let i=0;i<seg;i++){
+    const a0=i/seg*Math.PI*2,a1=(i+1)/seg*Math.PI*2;
+    M.tri([x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],ap,col,0,ref);
+  }
+}
+const AX=[1,0,0],AY=[0,1,0],AZ=[0,0,1];
+
+// ---------- simulation de la voiture (précalculée, déterministe) ----------
+const speedAt=t=>t<11.5?20:Math.max(14.5,20-(t-11.5)*1.6);
+const CORN=[];for(const sx of[-2.15,2.15])for(const sy of[0,1.5])for(const sz of[-0.95,0.95])CORN.push([sx,sy,sz]);
+function physStep(s,dt){
+  s.v[1]-=9.8*dt;
+  for(let k=0;k<3;k++)s.p[k]+=s.v[k]*dt;
+  s.yaw+=s.wy*dt;s.pitch+=s.wp*dt;s.roll+=s.wr*dt;
+  const R=rot3(s.yaw,s.pitch,s.roll);
+  let pen=0;
+  for(const c of CORN){
+    const wx=R[0]*c[0]+R[1]*c[1]+R[2]*c[2]+s.p[0];
+    const wy=R[3]*c[0]+R[4]*c[1]+R[5]*c[2]+s.p[1];
+    const wz=R[6]*c[0]+R[7]*c[1]+R[8]*c[2]+s.p[2];
+    pen=Math.max(pen,terrainY(wx,wz)-wy);
+  }
+  if(pen>0){
+    s.p[1]+=pen;
+    if(s.v[1]<0)s.v[1]*=-0.3;
+    s.v[0]*=0.9;s.v[2]*=0.9;
+    s.wy*=0.85;s.wp*=0.85;s.wr*=0.85;
+  }
+  s.wy*=0.999;s.wp*=0.999;s.wr*=0.999;
+}
+const CAR=[];let impactF=-1,IX=0,WRECK=null;
+{
+  let x=-40,prevD=0,fly=null;
+  for(let f=0;f<NF;f++){
+    const t=f*DT;
+    if(!fly){
+      const d=5.2*sm(12.3,14.1,t);            // embardée vers la droite (glissière)
+      const dd=(d-prevD)*FPS;prevD=d;
+      const yaw=Math.atan2(-RCd(x),1)-0.22*sm(12.3,13.7,t);
+      const p=[x,RY(x)+0.05,RC(x)+d];
+      CAR.push({p:p,yaw:yaw,pitch:0,roll:0});
+      if(d>=3.4){
+        const fx=Math.cos(yaw),fz=-Math.sin(yaw),rx=-fz,rz=fx,sp=speedAt(t);
+        fly={p:p.slice(),v:[fx*sp*0.85+rx*dd,2.5,fz*sp*0.85+rz*dd],yaw:yaw,pitch:0,roll:0,wy:-0.8,wp:-0.3,wr:1.2};
+        impactF=f;
+      }
+      x+=speedAt(t)*DT;
+    }else{
+      for(let k=0;k<6;k++)physStep(fly,DT/6);
+      CAR.push({p:fly.p.slice(),yaw:fly.yaw,pitch:fly.pitch,roll:fly.roll});
+    }
+  }
+  IX=CAR[impactF].p[0];
+  WRECK=CAR[NF-1].p.slice();
+}
+const DEER_X=232;
+function deerState(t){
+  if(t<11.2||t>13.0)return null;
+  const z=RC(DEER_X)+(t-12.25)*8.0;
+  return {p:[DEER_X,terrainY(DEER_X,z)+0.05,z],yaw:-Math.PI/2,bob:Math.abs(Math.sin(t*19))*0.12};
+}
+const carAt=t=>CAR[clamp(Math.round(t*FPS),0,NF-1)];
+const impactT=impactF/FPS;
+function headGlow(f,t){if(t<impactT)return 1;if(t<impactT+7)return flick(f)>0.3?0.9:0.1;return 0.6;}
+
+// ---------- plans de caméra ----------
+const SHOTS=[
+  {t0:0,f:t=>{const s=carAt(t);const ax=s.p[0]+26;
+    return {e:[s.p[0]-34+t*1.5,s.p[1]+34-t*0.8,s.p[2]-18],c:[ax,RY(ax)+1.0,RC(ax)],fov:0.9};}},
+  {t0:5.5,f:t=>{const s=carAt(t),f=fwdOf(s),r=rightOf(s);
+    return {e:addv(addv(addv(s.p,f,-13),[0,4.6,0]),r,1.8),c:addv(addv(s.p,f,10),[0,1.1,0]),fov:0.85};}},
+  {t0:12,f:t=>{const s=carAt(t),f=fwdOf(s),r=rightOf(s);
+    return {e:addv(addv(addv(s.p,r,-9.5),f,-2.5),[0,2.3,0]),c:addv(s.p,[0,1.0,0]),fov:0.7};}},
+  {t0:15.5,f:t=>{const s=carAt(t);
+    return {e:[IX-16,RY(IX)+12,RC(IX)+17],c:addv(s.p,[0,0.8,0]),fov:0.8};}},
+  {t0:21,f:t=>{const a=2.2+(t-21)*0.09,R=13;
+    return {e:[WRECK[0]+R*Math.cos(a),WRECK[1]+4.2+0.3*Math.sin(t),WRECK[2]+R*Math.sin(a)],c:[WRECK[0],WRECK[1]+0.8,WRECK[2]],fov:0.9};}},
+  {t0:26.5,f:t=>{const u=t-26.5,a=2.2+(21-21+5.5)*0.09,R=13+u*2.2;
+    return {e:[WRECK[0]+R*Math.cos(a),WRECK[1]+4.2+u*3.2,WRECK[2]+R*Math.sin(a)],c:[WRECK[0],WRECK[1]+0.8+u*2.5,WRECK[2]],fov:0.9-u*0.02};}},
+];
+function camAt(t){
+  let i=0;for(let k=0;k<SHOTS.length;k++)if(t>=SHOTS[k].t0)i=k;
+  let cam=SHOTS[i].f(t);
+  const tt=t-SHOTS[i].t0;
+  if(i>0&&tt<0.6){const w=sm(0,0.6,tt);const pv=SHOTS[i-1].f(t);
+    cam={e:mix3(pv.e,cam.e,w),c:mix3(pv.c,cam.c,w),fov:lerp(pv.fov,cam.fov,w)};}
+  const amp=(t>13.1&&t<16.4)?0.35*Math.exp(-(t-13.1)*0.9):0;
+  cam.e=[cam.e[0]+Math.sin(t*53)*amp,cam.e[1]+Math.cos(t*47)*amp,cam.e[2]+Math.sin(t*41)*amp*0.6];
+  cam.e[1]=Math.max(cam.e[1],terrainY(cam.e[0],cam.e[2])+1.2);
+  return cam;
+}
+
+// ---------- ciel, couleurs, lumière ----------
+function env(t){
+  const n=sm(17,27,t);
+  return {n:n,
+    sun:norm3([lerp(-0.45,0.2,n),lerp(0.24,0.6,n),lerp(0.86,0.5,n)]),
+    sunCol:mix3([1.3,0.74,0.42],[0.4,0.5,0.8],n),
+    amb:lerp(0.42,0.4,n),
+    hor:mix3([0.97,0.6,0.4],[0.03,0.04,0.1],n),
+    zen:mix3([0.28,0.36,0.56],[0.005,0.01,0.03],n),
+    skyUp:mix3([0.62,0.6,0.68],[0.05,0.07,0.14],n),
+    gnd:mix3([0.3,0.24,0.18],[0.02,0.02,0.04],n),
+    fogDen:lerp(0.0048,0.0068,n)};
+}
+function terrainColor(x,y,z,ny){
+  const d=z-RC(x),n=fbm(x*0.05+7,z*0.05+3);
+  if(y<-18)return [0.08,0.14,0.16];
+  if(ny<0.72)return mul3([0.36,0.33,0.3],0.8+0.35*n);
+  if(d<0)return y>18?[0.36,0.36,0.24]:mix3([0.12,0.23,0.11],[0.2,0.3,0.14],n);
+  return mix3([0.42,0.37,0.29],[0.3,0.32,0.22],n);
+}
+
+// ---------- construction du monde statique ----------
+const SM=new Mesh();
+const TX0=-120,TX1=480,TZ0=-260,TZ1=260,TS=4;
+{
+  const NX=(TX1-TX0)/TS,NZ=(TZ1-TZ0)/TS,GY=[];
+  for(let j=0;j<=NZ;j++){const row=[];for(let i=0;i<=NX;i++)row.push(terrainY(TX0+i*TS,TZ0+j*TS));GY.push(row);}
+  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){
+    const x0=TX0+i*TS,x1=x0+TS,z0=TZ0+j*TS,z1=z0+TS;
+    const a=[x0,GY[j][i],z0],b=[x1,GY[j][i+1],z0],c=[x0,GY[j+1][i],z1],d=[x1,GY[j+1][i+1],z1];
+    for(const tr of [[a,c,d],[a,d,b]]){
+      const n=norm3(cross(addv(tr[1],tr[0],-1),addv(tr[2],tr[0],-1)));
+      const cx=(tr[0][0]+tr[1][0]+tr[2][0])/3,cy=(tr[0][1]+tr[1][1]+tr[2][1])/3,cz=(tr[0][2]+tr[1][2]+tr[2][2])/3;
+      SM.tri(tr[0],tr[1],tr[2],terrainColor(cx,cy,cz,Math.abs(n[1])),0,'up');
+    }
+  }
+}
+// route : chaussée, bas-côtés, bandes centrales
+{
+  const P=(xx,o,h)=>[xx,RY(xx)+h,RC(xx)+o];
+  for(let xa=TX0;xa<TX1;xa+=1.5){
+    const xb=xa+1.5;
+    SM.quad(P(xa,-ROAD_HALF,0.045),P(xb,-ROAD_HALF,0.045),P(xb,ROAD_HALF,0.045),P(xa,ROAD_HALF,0.045),[0.12,0.12,0.13],0,'up');
+    SM.quad(P(xa,-ROAD_HALF-0.8,0.04),P(xb,-ROAD_HALF-0.8,0.04),P(xb,-ROAD_HALF,0.04),P(xa,-ROAD_HALF,0.04),[0.36,0.33,0.28],0,'up');
+    SM.quad(P(xa,ROAD_HALF,0.04),P(xb,ROAD_HALF,0.04),P(xb,ROAD_HALF+0.8,0.04),P(xa,ROAD_HALF+0.8,0.04),[0.38,0.35,0.3],0,'up');
+    if(((xa%12)+12)%12<4)SM.quad(P(xa,-0.15,0.06),P(xb,-0.15,0.06),P(xb,0.15,0.06),P(xa,0.15,0.06),[0.82,0.8,0.7],0,'up');
+  }
+}
+// glissière (avec brèche à l'impact)
+{
+  const RAILC=[0.78,0.8,0.84],POSTC=[0.42,0.42,0.45];
+  for(let x=TX0;x<TX1-4;x+=4){
+    const xm=x+4;
+    if(xm>IX-8&&x<IX+12)continue;
+    const p0=[x,RY(x),RC(x)+4.3],p1=[xm,RY(xm),RC(xm)+4.3];
+    const pc=[p0[0],p0[1]+0.6,p0[2]];
+    obb(SM,pc,AX,AY,AZ,[0.07,0.6,0.07],POSTC,0,pc);
+    const mid=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2+0.95,(p0[2]+p1[2])/2];
+    const ax=norm3(addv(p1,p0,-1)),az=norm3(cross(ax,AY));
+    obb(SM,mid,ax,AY,az,[2.0,0.1,0.05],RAILC,0,mid);
+  }
+}
+// forêt et rochers
+const R=mulberry32(4242);
+function tree(M,x,y,z,s){
+  const g=[0.07+R()*0.05,0.17+R()*0.07,0.1+R()*0.04];
+  const c=[x,y+0.9*s,z];
+  obb(M,c,AX,AY,AZ,[0.18*s,0.9*s,0.18*s],[0.3,0.2,0.12],0,c);
+  cone(M,x,y+1.4*s,z,1.9*s,4.4*s,7,g);
+  cone(M,x,y+3.1*s,z,1.4*s,3.6*s,7,mul3(g,1.1));
+}
+{
+  let n=0;
+  while(n<520){
+    const x=TX0+R()*(TX1-TX0);
+    const d=R()<0.7?-(9+R()*80):(9+R()*60);
+    const z=RC(x)+d,y=terrainY(x,z);
+    if(y<-20)continue;
+    tree(SM,x,y,z,0.8+R()*0.7);n++;
+  }
+  for(let i=0;i<70;i++){
+    const x=TX0+R()*(TX1-TX0),z=RC(x)+(R()<0.5?-1:1)*(6+R()*60),y=terrainY(x,z);
+    if(y<-20)continue;
+    const s=0.6+R()*2.2,c=[x,y+s*0.2,z];
+    obb(SM,c,AX,AY,AZ,[s,s*0.6,s*0.8],[0.34+R()*0.1,0.32,0.3],0,c);
+  }
+}
+
+// ---------- voiture et biche (locaux, transformés chaque image) ----------
+const CARB=new Mesh(),LIGHTS_H=new Mesh(),LIGHTS_T=new Mesh(),DEERM=new Mesh();
+{
+  const PAINT=[0.78,0.12,0.08],GLASS=[0.05,0.07,0.09],TYRE=[0.04,0.04,0.04];
+  obb(CARB,[0,0.62,0],AX,AY,AZ,[2.1,0.3,0.92],PAINT,0,[0,0.62,0]);
+  obb(CARB,[-0.2,1.18,0],AX,AY,AZ,[1.05,0.3,0.8],GLASS,0,[-0.2,1.18,0]);
+  for(const sx of[-1,1])for(const sz of[-1,1]){const c=[sx*1.3,0.28,sz*0.98];obb(CARB,c,AX,AY,AZ,[0.36,0.28,0.14],TYRE,0,c);}
+  for(const sz of[-1,1]){
+    const c=[2.11,0.64,sz*0.62];obb(LIGHTS_H,c,AX,AY,AZ,[0.03,0.1,0.2],[1,0.95,0.72],1,c);
+    const e=[-2.11,0.64,sz*0.62];obb(LIGHTS_T,e,AX,AY,AZ,[0.03,0.09,0.18],[1,0.12,0.05],1,e);
+  }
+  const DEER=[0.5,0.32,0.18];
+  obb(DEERM,[0,0.95,0],AX,AY,AZ,[0.85,0.3,0.26],DEER,0,[0,0.95,0]);
+  for(const sx of[-0.55,0.55])for(const sz of[-0.18,0.18]){const c=[sx,0.3,sz];obb(DEERM,c,AX,AY,AZ,[0.07,0.32,0.07],DEER,0,c);}
+  obb(DEERM,[0.78,1.38,0],AX,AY,AZ,[0.22,0.3,0.16],DEER,0,[0.78,1.38,0]);
+  obb(DEERM,[1.0,1.62,0],AX,AY,AZ,[0.3,0.16,0.14],[0.45,0.28,0.16],0,[1.0,1.62,0]);
+}
+const ARR=m=>new Float32Array(m.v);
+const CARB_A=ARR(CARB),HL_A=ARR(LIGHTS_H),TL_A=ARR(LIGHTS_T),DEER_A=ARR(DEERM);
+
+// ---------- particules et halos ----------
+const PARTS=[];
+{
+  const R2=mulberry32(777);
+  const ip=CAR[impactF].p;
+  for(let i=0;i<70;i++)PARTS.push({k:0,t0:impactT+R2()*0.25,life:0.35+R2()*0.7,
+    p0:[ip[0]+(R2()-0.5)*1.2,ip[1]+0.5+R2()*0.8,ip[2]+(R2()-0.3)*1.5],
+    v:[(R2()-0.4)*9,2+R2()*6,(R2()-0.3)*7],g:1,s0:0.12,s1:0.05,c:[1,0.8,0.4],a:1});
+  for(let i=0;i<120;i++){
+    const t0=impactT+0.1+R2()*4.2,cp=CAR[clamp(Math.round(t0*FPS),0,NF-1)].p;
+    PARTS.push({k:1,t0:t0,life:6+R2()*4,p0:[cp[0]+(R2()-0.5)*3,cp[1]+0.6+R2()*1.4,cp[2]+(R2()-0.5)*3],
+      v:[(R2()-0.5)*1.2,0.9+R2()*1.1,(R2()-0.5)*1.2],g:0,s0:2.0+R2()*1.5,s1:9+R2()*5,c:[0.45,0.42,0.4],a:0.6});
+  }
+  for(let i=0;i<50;i++){
+    const t0=impactT+1.5+R2()*2.0,cp=CAR[clamp(Math.round(t0*FPS),0,NF-1)].p;
+    PARTS.push({k:2,t0:t0,life:0.8+R2()*0.9,p0:[cp[0]+(R2()-0.5)*1.6,cp[1]+0.4+R2()*0.5,cp[2]+(R2()-0.5)*1.2],
+      v:[(R2()-0.5)*0.6,1.2+R2()*1.2,(R2()-0.5)*0.6],g:0,s0:1.3,s1:0.5,c:[1,0.5,0.15],a:0.9});
+  }
+}
+const STARS=[];
+{const R3=mulberry32(5);for(let i=0;i<1400;i++){const u=R3()*2-1,th=R3()*Math.PI*2,s=Math.sqrt(1-u*u);
+  STARS.push(1400*s*Math.cos(th),1400*u,1400*s*Math.sin(th),0.85+R3()*0.15,0.9+R3()*0.1,1,1,1.4+R3()*1.4);}}
+const VIL=[];
+{const R4=mulberry32(99);for(let i=0;i<4000&&VIL.length<60;i++){const x=-100+R4()*520;const z=RC(x)+30+R4()*50;const y=terrainY(x,z);if(y<-18)VIL.push([x,y+1.2,z]);}}
+
+// ---------- GL ----------
+const canvas=document.getElementById('c');
+const gl=canvas.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+function compile(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+function program(vs,fs,attribs){
+  const p=gl.createProgram();
+  gl.attachShader(p,compile(gl.VERTEX_SHADER,vs));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,fs));
+  for(const k in attribs)gl.bindAttribLocation(p,attribs[k],k);
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+const MESH_VS=`precision highp float;attribute vec3 aPos;attribute vec3 aN;attribute vec3 aC;attribute float aG;
+uniform mat4 uVP;varying vec3 vN;varying vec3 vC;varying float vG;varying vec3 vW;
+void main(){vW=aPos;vN=aN;vC=aC;vG=aG;gl_Position=uVP*vec4(aPos,1.0);}`;
+const MESH_FS=`precision highp float;varying vec3 vN;varying vec3 vC;varying float vG;varying vec3 vW;
+uniform vec3 uEye,uSunDir,uSunCol,uSkyCol,uGndCol,uFogCol;uniform float uAmb,uFogDen;
+void main(){
+  vec3 n=normalize(vN);
+  float diff=max(dot(n,uSunDir),0.0);
+  float hemi=n.y*0.5+0.5;
+  vec3 amb=mix(uGndCol,uSkyCol,hemi)*uAmb;
+  vec3 lit=vC*(amb+uSunCol*diff)+vC*vG*2.4;
+  float d=length(vW-uEye);
+  float f=1.0-exp(-(d*uFogDen)*(d*uFogDen));
+  gl_FragColor=vec4(mix(lit,uFogCol,clamp(f,0.0,1.0)),1.0);
+}`;
+const PT_VS=`precision highp float;attribute vec3 aPos;attribute vec4 aCol;attribute float aSize;
+uniform mat4 uVP;uniform float uScale;uniform float uBase;varying vec4 vCol;
+void main(){vec4 p=uVP*vec4(aPos,1.0);gl_Position=p;float w=max(p.w,0.5);
+  gl_PointSize=min(480.0,aSize*uScale/w+uBase);vCol=aCol;}`;
+const PT_FS=`precision highp float;varying vec4 vCol;uniform float uAlpha;
+void main(){vec2 q=gl_PointCoord*2.0-1.0;float a=smoothstep(1.0,0.0,length(q));gl_FragColor=vec4(vCol.rgb,vCol.a*a*uAlpha);}`;
+const SKY_VS=`precision highp float;attribute vec2 aP;varying vec2 vUv;
+void main(){vUv=aP;gl_Position=vec4(aP,0.999,1.0);}`;
+const SKY_FS=`precision highp float;varying vec2 vUv;uniform vec3 uR,uU,uF,uSun,uSunCol,uHor,uZen;uniform float uTan,uAsp;
+void main(){
+  vec2 q=vUv;
+  vec3 d=normalize(uF+q.x*uTan*uAsp*uR+q.y*uTan*uU);
+  float h=clamp(d.y,0.0,1.0);
+  vec3 col=mix(uHor,uZen,pow(h,0.55));
+  float sd=max(dot(d,normalize(uSun)),0.0);
+  col+=uSunCol*(pow(sd,8.0)*0.16+pow(sd,600.0)*0.6);
+  if(d.y<0.0)col=uHor*0.6;
+  gl_FragColor=vec4(col,1.0);
+}`;
+const meshP=program(MESH_VS,MESH_FS,{aPos:0,aN:1,aC:2,aG:3});
+const ptP=program(PT_VS,PT_FS,{aPos:0,aCol:1,aSize:2});
+const skyP=program(SKY_VS,SKY_FS,{aP:0});
+const U=(p,n)=>gl.getUniformLocation(p,n);
+const mU={VP:U(meshP,'uVP'),eye:U(meshP,'uEye'),sun:U(meshP,'uSunDir'),sunCol:U(meshP,'uSunCol'),amb:U(meshP,'uAmb'),
+  sky:U(meshP,'uSkyCol'),gnd:U(meshP,'uGndCol'),fog:U(meshP,'uFogCol'),fogDen:U(meshP,'uFogDen')};
+const pU={VP:U(ptP,'uVP'),scale:U(ptP,'uScale'),base:U(ptP,'uBase'),alpha:U(ptP,'uAlpha')};
+const sU={R:U(skyP,'uR'),U:U(skyP,'uU'),F:U(skyP,'uF'),sun:U(skyP,'uSun'),sunCol:U(skyP,'uSunCol'),
+  hor:U(skyP,'uHor'),zen:U(skyP,'uZen'),tan:U(skyP,'uTan'),asp:U(skyP,'uAsp')};
+function buf(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);return b;}
+function useAttrs(n){for(let i=0;i<4;i++){if(i<n)gl.enableVertexAttribArray(i);else gl.disableVertexAttribArray(i);}}
+function bindMesh(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.vertexAttribPointer(0,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,40,12);
+  gl.vertexAttribPointer(2,3,gl.FLOAT,false,40,24);gl.vertexAttribPointer(3,1,gl.FLOAT,false,40,36);useAttrs(4);}
+function bindPts(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.vertexAttribPointer(0,3,gl.FLOAT,false,32,0);gl.vertexAttribPointer(1,4,gl.FLOAT,false,32,12);
+  gl.vertexAttribPointer(2,1,gl.FLOAT,false,32,28);useAttrs(3);}
+
+const SM_A=new Float32Array(SM.v);
+const SM_BUF=buf(SM_A);
+const SM_N=SM_A.length/10;
+const SKY_BUF=buf(new Float32Array([-1,-1,3,-1,-1,3]));
+const STAR_A=new Float32Array(STARS.length/8*8);
+for(let i=0;i<STARS.length/8;i++)for(let k=0;k<8;k++)STAR_A[i*8+k]=STARS[i*8+k];
+const STAR_BUF=buf(STAR_A);
+const STAR_N=STARS.length/8;
+const DYN_BUF=gl.createBuffer();
+const DYN=new Float32Array(3000*10);
+const PTS_S=new Float32Array(1024*8),PTS_A=new Float32Array(1024*8);
+const PTS_SB=gl.createBuffer(),PTS_AB=gl.createBuffer();
+
+function xformInto(src,Rm,P,gm,dst,off){
+  const n=src.length/10;
+  for(let i=0;i<n;i++){
+    const s=i*10,o=off+i*10;
+    const x=src[s],y=src[s+1],z=src[s+2];
+    dst[o]=Rm[0]*x+Rm[1]*y+Rm[2]*z+P[0];dst[o+1]=Rm[3]*x+Rm[4]*y+Rm[5]*z+P[1];dst[o+2]=Rm[6]*x+Rm[7]*y+Rm[8]*z+P[2];
+    const nx=src[s+3],ny=src[s+4],nz=src[s+5];
+    dst[o+3]=Rm[0]*nx+Rm[1]*ny+Rm[2]*nz;dst[o+4]=Rm[3]*nx+Rm[4]*ny+Rm[5]*nz;dst[o+5]=Rm[6]*nx+Rm[7]*ny+Rm[8]*nz;
+    dst[o+6]=src[s+6];dst[o+7]=src[s+7];dst[o+8]=src[s+8];dst[o+9]=src[s+9]*gm;
+  }
+  return off+n*10;
+}
+function partPos(q,age){return [q.p0[0]+q.v[0]*age,q.p0[1]+q.v[1]*age-0.5*9.8*q.g*age*age,q.p0[2]+q.v[2]*age];}
+function fillPts(arr,items){let o=0;for(const it of items){arr[o++]=it.p[0];arr[o++]=it.p[1];arr[o++]=it.p[2];
+  arr[o++]=it.c[0];arr[o++]=it.c[1];arr[o++]=it.c[2];arr[o++]=it.a;arr[o++]=it.s;}return o/8;}
+
+// ---------- rendu d'une image ----------
+window.renderFrame=function(f){
+  const t=f*DT,cam=camAt(t),E=env(t);
+  const proj=persp(cam.fov,W/H,0.3,3000),view=lookAt(cam.e,cam.c,[0,1,0]),VP=mm(proj,view);
+  const fwd=norm3(addv(cam.c,cam.e,-1)),right=norm3(cross(fwd,[0,1,0])),up=cross(right,fwd);
+  const fadeIn=1-sm(0,0.6,t),fadeOut=sm(28.6,29.95,t);
+  document.getElementById('fade').style.opacity=String(Math.max(fadeIn,fadeOut));
+
+  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(skyP);
+  gl.uniform3fv(sU.R,right);gl.uniform3fv(sU.U,up);gl.uniform3fv(sU.F,fwd);
+  gl.uniform3fv(sU.sun,E.sun);gl.uniform3fv(sU.sunCol,mul3(E.sunCol,0.8));
+  gl.uniform3fv(sU.hor,E.hor);gl.uniform3fv(sU.zen,E.zen);
+  gl.uniform1f(sU.tan,Math.tan(cam.fov/2));gl.uniform1f(sU.asp,W/H);
+  gl.bindBuffer(gl.ARRAY_BUFFER,SKY_BUF);gl.vertexAttribPointer(0,2,gl.FLOAT,false,8,0);useAttrs(1);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+
+  // monde + véhicule + biche
+  gl.useProgram(meshP);
+  gl.uniformMatrix4fv(mU.VP,false,VP);gl.uniform3fv(mU.eye,cam.e);
+  gl.uniform3fv(mU.sun,E.sun);gl.uniform3fv(mU.sunCol,E.sunCol);gl.uniform1f(mU.amb,E.amb);
+  gl.uniform3fv(mU.sky,E.skyUp);gl.uniform3fv(mU.gnd,E.gnd);gl.uniform3fv(mU.fog,E.hor);gl.uniform1f(mU.fogDen,E.fogDen);
+  bindMesh(SM_BUF);gl.drawArrays(gl.TRIANGLES,0,SM_N);
+
+  const s=carAt(t),Rc=rot3(s.yaw,s.pitch,s.roll);
+  const head=headGlow(f,t),brake=(t>12.2&&t<14.2)?1:(t>impactT?0.15:0.3);
+  let used=0;
+  used=xformInto(CARB_A,Rc,s.p,1,DYN,used);
+  const hs=used;used=xformInto(HL_A,Rc,s.p,head,DYN,used);
+  const ts=used;used=xformInto(TL_A,Rc,s.p,brake,DYN,used);
+  const ds=deerState(t);
+  if(ds){const Rd=rot3(ds.yaw,0,0);const P=[ds.p[0],ds.p[1]+ds.bob,ds.p[2]];used=xformInto(DEER_A,Rd,P,0,DYN,used);}
+  bindMesh(DYN_BUF);gl.bufferData(gl.ARRAY_BUFFER,DYN.subarray(0,used),gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES,0,used/10);
+
+  // étoiles
+  gl.useProgram(ptP);
+  gl.uniformMatrix4fv(pU.VP,false,VP);gl.uniform1f(pU.scale,0);gl.uniform1f(pU.base,1.6);gl.uniform1f(pU.alpha,E.n);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+  bindPts(STAR_BUF);gl.drawArrays(gl.POINTS,0,STAR_N);
+
+  // particules
+  const scale=H/(2*Math.tan(cam.fov/2));
+  const smoke=[],add=[];
+  for(const q of PARTS){
+    const age=t-q.t0;if(age<0||age>q.life)continue;
+    const u=age/q.life,p=partPos(q,age);
+    if(q.k===1){const c=mix3(q.c,[0.05,0.05,0.08],E.n*0.85);
+      smoke.push({p:p,c:c,a:q.a*Math.min(1,age/0.9)*(1-u)*0.9,s:lerp(q.s0,q.s1,u)});}
+    else if(q.k===0)add.push({p:p,c:q.c,a:1-u,s:lerp(q.s0,q.s1,u)});
+    else add.push({p:p,c:q.c,a:q.a*(1-u)*(0.7+0.3*flick(f+age*30)),s:lerp(q.s0,q.s1,u)});
+  }
+  if(head>0.3){
+    for(const sz of[-1,1]){
+      const lx=2.2,ly=0.64,lz=0.62*sz;
+      const lp=[Rc[0]*lx+Rc[1]*ly+Rc[2]*lz+s.p[0],Rc[3]*lx+Rc[4]*ly+Rc[5]*lz+s.p[1],Rc[6]*lx+Rc[7]*ly+Rc[8]*lz+s.p[2]];
+      add.push({p:lp,c:[1,0.85,0.55],a:0.5*head*(0.5+0.5*E.n),s:2.6});
+    }
+  }
+  if(E.n>0.02)for(const v of VIL)add.push({p:v,c:[1,0.7,0.35],a:E.n*0.9,s:2.2});
+  gl.uniform1f(pU.scale,scale);gl.uniform1f(pU.base,0);gl.uniform1f(pU.alpha,1);
+  const ns=fillPts(PTS_S,smoke);
+  bindPts(PTS_SB);gl.bindBuffer(gl.ARRAY_BUFFER,PTS_SB);gl.bufferData(gl.ARRAY_BUFFER,PTS_S.subarray(0,ns*8),gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.POINTS,0,ns);
+  const na=fillPts(PTS_A,add);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  bindPts(PTS_AB);gl.bindBuffer(gl.ARRAY_BUFFER,PTS_AB);gl.bufferData(gl.ARRAY_BUFFER,PTS_A.subarray(0,na*8),gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.POINTS,0,na);
+  gl.depthMask(true);gl.disable(gl.BLEND);
+  gl.finish();
+};
+window.READY=true;
+</script>
+</body>
+</html>
