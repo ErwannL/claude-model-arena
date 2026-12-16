@@ -1,0 +1,13 @@
+{
+  "name": "dernier-virage",
+  "version": "1.0.0",
+  "description": "Cinématique 3D de 30 s (WebGL2, généré par code), rendue en images puis encodée en MP4.",
+  "private": true,
+  "scripts": {
+    "render": "node render.mjs 0 900 frames",
+    "encode": "ffmpeg -y -framerate 30 -i frames/f%05d.png -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart video.mp4"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
