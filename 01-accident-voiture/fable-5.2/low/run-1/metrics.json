@@ -1,0 +1,45 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-fable-5-2",
+  "effort": "low",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "969cce7"
+  },
+  "thread": "Run low Fable 5.2 n1",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSHC18wuBhNEePngteEPUStk",
+  "session_id": "session_0134j7sX7isaeaG86DEs4HsP",
+  "statut": "ok",
+  "debut": "2026-12-16T13:32:07Z",
+  "fin": "2026-12-16T13:47:41Z",
+  "duree_totale_s": 934,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": {
+    "input": 30,
+    "output": 54230,
+    "cache_read": 1447774,
+    "cache_write": 107341,
+    "total": 1609375,
+    "source": "fiche de session, relevée à la fin du film, avant le dépôt"
+  },
+  "cout_usd": 4.17747855,
+  "lignes_de_code": 514,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt, fin = dernier message du participant sur le film ; le dépôt dans le repo est exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort low vérifié dans la fiche de session (effort_level=low)."
+  ]
+}
