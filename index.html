@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VERGLAS — cinématique 3D</title>
+<style>
+  html,body{margin:0;background:#000;overflow:hidden;width:1920px;height:1080px}
+  #stage{position:absolute;left:0;top:138px;width:1920px;height:804px}
+  canvas{display:block}
+  #vig{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+  #grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.5}
+  #fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+  #title{position:absolute;left:0;width:1920px;top:430px;text-align:center;color:#f4e9dc;opacity:0;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:200;letter-spacing:.9em;font-size:58px;
+    text-shadow:0 0 30px rgba(0,0,0,.6);padding-left:.9em;box-sizing:border-box}
+  #sub{position:absolute;left:0;width:1920px;top:520px;text-align:center;color:#e9d3c3;opacity:0;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:.45em;font-size:20px;padding-left:.45em;box-sizing:border-box}
+  .bar{position:absolute;left:0;width:1920px;height:138px;background:#000}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1920" height="804"></canvas>
+  <div id="vig"></div><canvas id="grain" width="480" height="201" style="width:1920px;height:804px;position:absolute;left:0;top:0"></canvas></div>
+<div class="bar" style="top:0"></div><div class="bar" style="top:942px"></div>
+<div id="title">VERGLAS</div><div id="sub">COL DE LA BRÈCHE · 16 H 52</div>
+<div id="fade"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
