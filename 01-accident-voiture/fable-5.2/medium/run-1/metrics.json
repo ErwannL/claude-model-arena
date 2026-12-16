@@ -1,8 +1,7 @@
 {
   "test": "01-accident-voiture",
   "modele": "claude-fable-5-2",
-  "effort": "low",
-  "effort_session_enregistre": "medium",
+  "effort": "medium",
   "essai": 1,
   "branche_origine": "essai-1-low-fable-5-2",
   "commit_origine": "0dccac5",
@@ -17,8 +16,15 @@
   "attente_detail": null,
   "duree_travail_modele_s": null,
   "duree_execution_commandes_s": null,
-  "tokens": null,
-  "cout_usd": null,
+  "tokens": {
+    "input": 24,
+    "output": 54800,
+    "cache_read": 1215309,
+    "cache_write": 106427,
+    "total": 1376560,
+    "source": "fiche de session (external_metadata.usage)"
+  },
+  "cout_usd": 4.14139335,
   "lignes_de_code": 683,
   "video": {
     "duree_s": 30.0,
@@ -32,6 +38,7 @@
   "notes": [
     "debut = envoi du prompt (message racine du thread), fin = dernier message du participant.",
     "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
-    "effort : le bloc était prévu en low, mais la fiche de session indique effort_level=medium."
+    "effort : bloc lancé comme low, mais la fiche de session indique effort_level=medium ; compté comme medium run-1 sur décision d'Erwann.",
+    "Branche d'origine supprimée après intégration dans main."
   ]
 }

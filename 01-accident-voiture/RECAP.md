@@ -1,25 +1,24 @@
 # 01 – Accident de voiture : récapitulatif
 
 Prompt : [PROMPT.md](PROMPT.md). Mesures tirées de chaque `metrics.json` (null = indisponible).
-Durée = de l'envoi du prompt au dernier message du participant, hors attente des réponses d'Erwann.
+Durée = de l'envoi du prompt au dernier message du participant, hors attente des réponses d'Erwann et hors temps du dépôt dans le repo.
+Tokens = total de la fiche de session (entrée + sortie + lecture et écriture de cache) ; le détail est dans metrics.json.
 Le temps et le coût restent hors de la note.
 
 ## Runs
 
-| Modèle | Effort | Essai | Statut | Durée (s) | Lignes de code | Vidéo (ffprobe) | Tokens | Coût | Lien | Impact /30 | Mise en scène /25 | Qualité visuelle /20 | Crédibilité /15 | Originalité /10 | Total /100 |
+| Modèle | Effort | Essai | Statut | Durée (s) | Lignes de code | Vidéo (ffprobe) | Tokens | Coût (USD) | Lien | Impact /30 | Mise en scène /25 | Qualité visuelle /20 | Crédibilité /15 | Originalité /10 | Total /100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Haiku 5.5 | low | 1 | ok | 853 | 646 | 30,0 s · 1920x1080 · 30 i/s | null | null | [video.mp4](haiku-5.5/low/run-1/video.mp4) | | | | | | |
-| Sonnet 5.5 | low | 1 | ok | 1132 | 782 | 30,0 s · 1920x1080 · 30 i/s | null | null | [video.mp4](sonnet-5.5/low/run-1/video.mp4) | | | | | | |
-| Opus 5.5 | low | 1 | ok | 1802 | 1062 | 30,0 s · 1920x1080 · 30 i/s | null | null | [video.mp4](opus-5.5/low/run-1/video.mp4) | | | | | | |
-| Fable 5.2 | low | 1 | ok | 1097 | 683 | 30,0 s · 1920x1080 · 30 i/s | null | null | [video.mp4](fable-5.2/low/run-1/video.mp4) | | | | | | |
-
-Note : pour les 4 runs du bloc low, la fiche de session enregistre `effort_level = medium` (voir `effort_session_enregistre` dans metrics.json).
+| Haiku 5.5 | medium | 1 | ok | 853 | 646 | 30,0 s · 1920x1080 · 30 i/s | 6 400 562 | 0,58 | [video.mp4](haiku-5.5/medium/run-1/video.mp4) | | | | | | |
+| Sonnet 5.5 | medium | 1 | ok | 1132 | 782 | 30,0 s · 1920x1080 · 30 i/s | 5 243 311 | 2,02 | [video.mp4](sonnet-5.5/medium/run-1/video.mp4) | | | | | | |
+| Opus 5.5 | medium | 1 | ok | 1802 | 1062 | 30,0 s · 1920x1080 · 30 i/s | 5 331 271 | 3,27 | [video.mp4](opus-5.5/medium/run-1/video.mp4) | | | | | | |
+| Fable 5.2 | medium | 1 | ok | 1097 | 683 | 30,0 s · 1920x1080 · 30 i/s | 1 376 560 | 4,14 | [video.mp4](fable-5.2/medium/run-1/video.mp4) | | | | | | |
 
 ## Par combinaison
 
 | Modèle | Effort | Essais terminés | Durée médiane (s) | Variété entre les essais |
 |---|---|---|---|---|
-| Haiku 5.5 | low | 1/3 | 853 | |
-| Sonnet 5.5 | low | 1/3 | 1132 | |
-| Opus 5.5 | low | 1/3 | 1802 | |
-| Fable 5.2 | low | 1/3 | 1097 | |
+| Haiku 5.5 | medium | 1/3 | 853 | |
+| Sonnet 5.5 | medium | 1/3 | 1132 | |
+| Opus 5.5 | medium | 1/3 | 1802 | |
+| Fable 5.2 | medium | 1/3 | 1097 | |

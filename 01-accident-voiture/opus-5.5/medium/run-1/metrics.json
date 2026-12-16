@@ -1,8 +1,7 @@
 {
   "test": "01-accident-voiture",
   "modele": "claude-opus-5-5",
-  "effort": "low",
-  "effort_session_enregistre": "medium",
+  "effort": "medium",
   "essai": 1,
   "branche_origine": "essai-1/opus-5-5-low",
   "commit_origine": "6c70481",
@@ -17,8 +16,15 @@
   "attente_detail": null,
   "duree_travail_modele_s": null,
   "duree_execution_commandes_s": null,
-  "tokens": null,
-  "cout_usd": null,
+  "tokens": {
+    "input": 90,
+    "output": 65484,
+    "cache_read": 5149392,
+    "cache_write": 116305,
+    "total": 5331271,
+    "source": "fiche de session (external_metadata.usage)"
+  },
+  "cout_usd": 3.27437977,
   "lignes_de_code": 1062,
   "video": {
     "duree_s": 30.0,
@@ -32,7 +38,8 @@
   "notes": [
     "debut = envoi du prompt (message racine du thread), fin = dernier message du participant.",
     "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
-    "effort : le bloc était prévu en low, mais la fiche de session indique effort_level=medium.",
-    "Le code était dans cinematique/ sur la branche d'origine ; déplacé tel quel dans code/."
+    "Le code était dans cinematique/ sur la branche d'origine ; déplacé tel quel dans code/.",
+    "effort : bloc lancé comme low, mais la fiche de session indique effort_level=medium ; compté comme medium run-1 sur décision d'Erwann.",
+    "Branche d'origine supprimée après intégration dans main."
   ]
 }
