@@ -1,0 +1,48 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-fable-5-2",
+  "effort": "high",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "fd9a0ed"
+  },
+  "thread": "Run high Fable 5.2 n1",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTS6mWyGb8GK7FRXWUqHqYJfE",
+  "session_id": "session_0134j7sTXtpe5dtWtWzJW9G7",
+  "statut": "ok",
+  "debut": "2026-12-16T14:40:42Z",
+  "fin": "2026-12-16T15:45:59Z",
+  "duree_totale_s": 3917,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": {
+    "input": 126,
+    "output": 215262,
+    "cache_read": 14833462,
+    "cache_write": 285645,
+    "total": 15334495,
+    "source": "fiche de session, relevée à la fin du film, avant le dépôt"
+  },
+  "equivalent_api_usd": 16.15138573,
+  "lignes_de_code": 1812,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt, fin = dernier message du participant sur le film ; le dépôt dans le repo est exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort vérifié dans la fiche de session (effort_level identique).",
+    "code/vendor/ (three.js copié) exclu du compte de lignes.",
+    "Historique de session (list_events) : mémoire vide à 14:40:44Z ; dossier partagé listé à 14:40:47Z, ne contenant que uploads/ ; ensuite seul accès à son propre dossier run-high-fable-5.2-n1/. Pas de compaction de contexte.",
+    "À 15:20:47Z, le participant a écrit dans la mémoire du projet une note technique de rendu (rendu-3d-navigateur.md, plus son index MEMORY.md ; sa lecture de MEMORY.md à 15:20:47Z a échoué, fichier absent). Cette note a probablement été vue par Sonnet 5.5 high run-1 ; supprimée par l'orchestrateur vers 15:41Z."
+  ]
+}
