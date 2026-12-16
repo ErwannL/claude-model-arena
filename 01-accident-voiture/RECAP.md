@@ -18,8 +18,11 @@ Le temps et l'équivalent API restent hors de la note.
 | Opus 5.5 | medium | 1 | ok | 1802 | 1062 | 30,0 s · 1920x1080 · 30 i/s | 5 331 271 | 3,27 | [video.mp4](opus-5.5/medium/run-1/video.mp4) | | | | | | |
 | Fable 5.2 | medium | 1 | ok | 1097 | 683 | 30,0 s · 1920x1080 · 30 i/s | 1 376 560 | 4,14 | [video.mp4](fable-5.2/medium/run-1/video.mp4) | | | | | | |
 | Haiku 5.5 | high | 1 | ok | 899 | 1016 | 30,0 s · 1920x1080 · 30 i/s | 4 897 323 | 0,53 | [video.mp4](haiku-5.5/high/run-1/video.mp4) | | | | | | |
+| Sonnet 5.5 | high | 1 | ok | 3415 | 2502 | 30,0 s · 1920x1080 · 30 i/s | 32 093 281 | 7,45 | [video.mp4](sonnet-5.5/high/run-1/video.mp4) ³ | | | | | | |
 
 ² Run refait : le premier Sonnet 5.5 low run-1 avait consulté le dossier partagé du projet.
+
+³ Pendant ce run, la mémoire du projet contenait une note technique de rendu d'un autre run (Fable 5.2 high), probablement vue par le participant après la compaction de son contexte (voir metrics.json).
 
 Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 
@@ -36,3 +39,4 @@ Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 | Opus 5.5 | medium | 1/3 | 1802 | |
 | Fable 5.2 | medium | 1/3 | 1097 | |
 | Haiku 5.5 | high | 1/3 | 899 | |
+| Sonnet 5.5 | high | 1/3 | 3415 | |

@@ -1,0 +1,48 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-sonnet-5-5",
+  "effort": "high",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "c4ecde8"
+  },
+  "thread": "Run high Sonnet 5.5 n1",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSQmTQ5n8uEZQpZKb5Mrx5pt",
+  "session_id": "session_0134j7sTrM5a5UNvczq3bCpy",
+  "statut": "ok",
+  "debut": "2026-12-16T14:40:35Z",
+  "fin": "2026-12-16T15:37:30Z",
+  "duree_totale_s": 3415,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": {
+    "input": 2236,
+    "output": 269055,
+    "cache_read": 31418537,
+    "cache_write": 403453,
+    "total": 32093281,
+    "source": "fiche de session, relevée à la fin du film, avant le dépôt"
+  },
+  "equivalent_api_usd": 7.45174605,
+  "lignes_de_code": 2502,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt, fin = dernier message du participant sur le film ; le dépôt dans le repo est exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort vérifié dans la fiche de session (effort_level identique).",
+    "code/sim.json et code/audio_events.json (données générées par le code) exclus du compte de lignes.",
+    "Historique de session (list_events) : mémoire vide à 14:40:39Z ; dossier partagé listé à 14:40:41Z et 14:45:19Z, ne contenant alors que uploads/ (aucun fichier ouvert). Contexte compacté à 15:22:32Z, après qu'un autre run (Fable 5.2 high) a écrit une note technique de rendu dans la mémoire du projet à 15:20:47Z : à 15:37:21Z le participant cite cette note par son nom avant de l'avoir lue avec un outil, donc il en a probablement vu la ligne d'index après la compaction (non visible dans l'historique). À 15:37 il a lui-même écrit une note dans la mémoire, supprimée ensuite par l'orchestrateur.",
+    "Le mot « arena » de son dossier de livraison vient du nom du projet (« claude model arena »), présent dans le contexte de toute session du projet."
+  ]
+}
