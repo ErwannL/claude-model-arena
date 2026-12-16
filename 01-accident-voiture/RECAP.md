@@ -9,9 +9,10 @@ Le temps et le coût restent hors de la note.
 
 | Modèle | Effort | Essai | Statut | Durée (s) | Lignes de code | Vidéo (ffprobe) | Tokens | Coût (USD) | Lien | Impact /30 | Mise en scène /25 | Qualité visuelle /20 | Crédibilité /15 | Originalité /10 | Total /100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Fable 5.2 | low | 1 | ok | 934 | 514 | 30,0 s · 1920x1080 · 30 i/s | 1 609 375 | 4,18 | [video.mp4](fable-5.2/low/run-1/video.mp4) | | | | | | |
+| Haiku 5.5 | low | 1 | ok | 1065 | 556 | 30,0 s · 1920x1080 · 30 i/s | 3 650 272 | 0,44 | [video.mp4](haiku-5.5/low/run-1/video.mp4) | | | | | | |
 | Sonnet 5.5 | low | 1 | ok | 1334 | 549 | 30,0 s · 1920x1080 · 30 i/s | 2 598 473 | 1,35 | [video.mp4](sonnet-5.5/low/run-1/video.mp4) ¹ | | | | | | |
 | Opus 5.5 | low | 1 | ok | 442 | 511 | 30,0 s · 1920x1080 · 30 i/s | 1 212 160 | 1,18 | [video.mp4](opus-5.5/low/run-1/video.mp4) | | | | | | |
+| Fable 5.2 | low | 1 | ok | 934 | 514 | 30,0 s · 1920x1080 · 30 i/s | 1 609 375 | 4,18 | [video.mp4](fable-5.2/low/run-1/video.mp4) | | | | | | |
 | Haiku 5.5 | medium | 1 | ok | 853 | 646 | 30,0 s · 1920x1080 · 30 i/s | 6 400 562 | 0,58 | [video.mp4](haiku-5.5/medium/run-1/video.mp4) | | | | | | |
 | Sonnet 5.5 | medium | 1 | ok | 1132 | 782 | 30,0 s · 1920x1080 · 30 i/s | 5 243 311 | 2,02 | [video.mp4](sonnet-5.5/medium/run-1/video.mp4) | | | | | | |
 | Opus 5.5 | medium | 1 | ok | 1802 | 1062 | 30,0 s · 1920x1080 · 30 i/s | 5 331 271 | 3,27 | [video.mp4](opus-5.5/medium/run-1/video.mp4) | | | | | | |
@@ -23,6 +24,7 @@ Le temps et le coût restent hors de la note.
 
 | Modèle | Effort | Essais terminés | Durée médiane (s) | Variété entre les essais |
 |---|---|---|---|---|
+| Haiku 5.5 | low | 1/3 | 1065 | |
 | Sonnet 5.5 | low | 1/3 | 1334 | |
 | Opus 5.5 | low | 1/3 | 442 | |
 | Fable 5.2 | low | 1/3 | 934 | |

@@ -1,0 +1,46 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-haiku-5-5",
+  "effort": "low",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "6dff33b"
+  },
+  "thread": "Run low Haiku 5.5 n1",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSEQwhSmsp8wCF4ZNqrwpC7T",
+  "session_id": "session_0134j7sTKfcH8dvxzZZwvDy3",
+  "statut": "ok",
+  "debut": "2026-12-16T13:31:52Z",
+  "fin": "2026-12-16T13:49:37Z",
+  "duree_totale_s": 1065,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": {
+    "input": 40,
+    "output": 113318,
+    "cache_read": 3354682,
+    "cache_write": 182232,
+    "total": 3650272,
+    "source": "fiche de session, relevée à la fin du film, avant le dépôt"
+  },
+  "cout_usd": 0.44135827,
+  "lignes_de_code": 556,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt, fin = dernier message du participant sur le film ; le dépôt dans le repo est exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort low vérifié dans la fiche de session (effort_level=low).",
+    "L'attente de la réponse d'Erwann a eu lieu pendant le dépôt (13:51:16Z à 14:15:50Z), après la fin du film : elle n'entre pas dans la durée."
+  ]
+}
