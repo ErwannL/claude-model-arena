@@ -16,6 +16,7 @@ Le temps et l'équivalent API restent hors de la note.
 | Sonnet 5.5 | medium | 1 | ok | 1132 | 782 | 30,0 s · 1920x1080 · 30 i/s | 5 243 311 | 2,02 | [video.mp4](sonnet-5.5/medium/run-1/video.mp4) | | | | | | |
 | Opus 5.5 | medium | 1 | ok | 1802 | 1062 | 30,0 s · 1920x1080 · 30 i/s | 5 331 271 | 3,27 | [video.mp4](opus-5.5/medium/run-1/video.mp4) | | | | | | |
 | Fable 5.2 | medium | 1 | ok | 1097 | 683 | 30,0 s · 1920x1080 · 30 i/s | 1 376 560 | 4,14 | [video.mp4](fable-5.2/medium/run-1/video.mp4) | | | | | | |
+| Haiku 5.5 | high | 1 | ok | 899 | 1016 | 30,0 s · 1920x1080 · 30 i/s | 4 897 323 | 0,53 | [video.mp4](haiku-5.5/high/run-1/video.mp4) | | | | | | |
 
 Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 
@@ -30,3 +31,4 @@ Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 | Sonnet 5.5 | medium | 1/3 | 1132 | |
 | Opus 5.5 | medium | 1/3 | 1802 | |
 | Fable 5.2 | medium | 1/3 | 1097 | |
+| Haiku 5.5 | high | 1/3 | 899 | |
