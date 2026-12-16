@@ -1,0 +1,38 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-sonnet-5-5",
+  "effort": "low",
+  "effort_session_enregistre": "medium",
+  "essai": 1,
+  "branche_origine": "essai-1-sonnet-5-5-low",
+  "commit_origine": "5cd4546",
+  "thread": "Run essai 1 low Sonnet 5.5",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSM4HH4wYhXhQ25QC79BSXeE",
+  "session_id": "session_0134j7sVCW4Qix4sHJhDhDeH",
+  "statut": "ok",
+  "debut": "2026-12-16T10:24:08Z",
+  "fin": "2026-12-16T10:43:00Z",
+  "duree_totale_s": 1132,
+  "attente_reponses_erwann_s": 0,
+  "attente_detail": null,
+  "duree_travail_modele_s": null,
+  "duree_execution_commandes_s": null,
+  "tokens": null,
+  "cout_usd": null,
+  "lignes_de_code": 782,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = envoi du prompt (message racine du thread), fin = dernier message du participant.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, package-lock.json et bibliothèques copiées.",
+    "effort : le bloc était prévu en low, mais la fiche de session indique effort_level=medium.",
+    "vendor/three.module.min.js (bibliothèque three.js copiée) exclu du compte de lignes."
+  ]
+}
