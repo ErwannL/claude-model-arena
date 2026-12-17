@@ -1,0 +1,16 @@
+{
+  "name": "cinematique-accident",
+  "version": "1.0.0",
+  "description": "Procedural 3D cinematic: rockfall on a mountain road",
+  "scripts": {
+    "render": "node render.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "type": "module",
+  "private": true
+}
