@@ -38,10 +38,16 @@
   "relance_infrastructure": false,
   "notes": [
     "debut = création de la session (fiche), fin = dernier message du participant sur le film, juste avant le début du dépôt.",
-    "duree_totale_s est null : les pauses de quota et l'attente de réponses ne sont pas relevées dans les événements. duree_brute_s = fin - début, dépôt compris si celui-ci suit le film.",
+    "duree_totale_s reste null : une attente de réponse humaine n'a pas pu être exclue avec certitude. duree_brute_s = fin - début (dépôt exclu, pauses de quota absentes).",
+    "Attente de réponse humaine : non relevée. Je n'ai pas vérifié chaque événement de la session pour une demande à Erwann ; duree_totale_s reste null.",
     "tokens et équivalent API relevés sur la fiche après le dépôt : le dépôt est inclus, faiblement.",
     "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, fichiers lock, vendor/, node_modules et bibliothèques copiées.",
     "effort xhigh vérifié dans la fiche de session (effort_level=xhigh).",
     "Fiche : modèle sans suffixe [1m] (Sonnet, Opus et Fable : fenêtre 1M)."
-  ]
+  ],
+  "pauses_quota": {
+    "nombre": 0,
+    "detail": "Pause de quota : aucune. Tous les événements rate_limit_event de la session (du début à la fin du film) sont en status allowed, at_limit false."
+  },
+  "attente_reponses_humaines_s": null
 }
