@@ -1,0 +1,16 @@
+{
+  "name": "heure-doree",
+  "version": "1.0.0",
+  "description": "L'heure dorée — cinématique 3D de 30 secondes, entièrement générée par le code (three.js)",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "film": "bash tools/make.sh",
+    "sound": "node tools/sound.mjs out/timeline.json out/sound.wav"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.187.0"
+  },
+  "private": true
+}
