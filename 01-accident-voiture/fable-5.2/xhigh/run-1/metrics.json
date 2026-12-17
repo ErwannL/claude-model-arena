@@ -1,0 +1,48 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-fable-5-2",
+  "effort": "xhigh",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "35f6d11"
+  },
+  "thread": "Cinématique 4",
+  "thread_id": null,
+  "session_id": "session_0134j7sWvDaHxdPJvTxG7SFd",
+  "statut": "ok",
+  "debut": "2026-12-17T10:40:41Z",
+  "fin": "2026-12-17T12:29:27Z",
+  "duree_totale_s": null,
+  "duree_brute_s": 6526,
+  "attente_reponses_erwann_s": null,
+  "tokens": {
+    "input": 2490,
+    "output": 444527,
+    "cache_read": 37565901,
+    "cache_write": 686149,
+    "total": 38699067,
+    "source": "fiche de session, relevée après le dépôt"
+  },
+  "equivalent_api_usd": 36.28809424,
+  "lignes_de_code": 3024,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "taille_octets": 45350561,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = création de la session (fiche), fin = dernier message du participant sur le film, juste avant le début du dépôt.",
+    "duree_totale_s est null : les pauses de quota et l'attente de réponses ne sont pas relevées dans les événements. duree_brute_s = fin - début, dépôt compris si celui-ci suit le film.",
+    "tokens et équivalent API relevés sur la fiche après le dépôt : le dépôt est inclus, faiblement.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, fichiers lock, vendor/, node_modules et bibliothèques copiées.",
+    "effort xhigh vérifié dans la fiche de session (effort_level=xhigh).",
+    "Fiche : modèle claude-fable-5-2[1m] (fenêtre 1M) ; drapeau ultracode_unavailable: true.",
+    "code/ contient 28 fichiers, aucun ne manque (d'après la note du coordinateur ; le dépôt sur main contient 28 fichiers de code, README et lock compris)."
+  ]
+}

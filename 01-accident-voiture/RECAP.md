@@ -21,12 +21,23 @@ Le temps et l'équivalent API restent hors de la note.
 | Sonnet 5.5 | high | 1 | ok | 3415 | 2502 | 30,0 s · 1920x1080 · 30 i/s | 32 093 281 | 7,45 | [video.mp4](sonnet-5.5/high/run-1/video.mp4) ³ | | | | | | |
 | Opus 5.5 | high | 1 | ok | 4545 | 1868 | 30,0 s · 1920x1080 · 30 i/s | 16 681 923 | 8,75 | [video.mp4](opus-5.5/high/run-1/video.mp4) | | | | | | |
 | Fable 5.2 | high | 1 | ok | 3917 | 1812 | 30,0 s · 1920x1080 · 30 i/s | 15 334 495 | 16,15 | [video.mp4](fable-5.2/high/run-1/video.mp4) | | | | | | |
+| Haiku 5.5 | xhigh | 1 | ok | 2452 ⁴ | 1374 | 30,0 s · 1920x1080 · 30 i/s | 16 728 432 | 1,35 | [video.mp4](haiku-5.5/xhigh/run-1/video.mp4) | | | | | | |
+| Sonnet 5.5 | xhigh | 1 | ok | 5364 ⁴ | 2581 | 30,0 s · 1920x1080 · 30 i/s | 36 676 174 | 9,87 | [video.mp4](sonnet-5.5/xhigh/run-1/video.mp4) ⁶ ⁷ | | | | | | |
+| Opus 5.5 | xhigh | 1 | ok | 5750 ⁴ | 2860 | 30,0 s · 1920x1080 · 30 i/s | 36 536 954 | 17,80 | [video.mp4](opus-5.5/xhigh/run-1/video.mp4) ⁵ ⁶ ⁷ | | | | | | |
+| Fable 5.2 | xhigh | 1 | ok | 6526 ⁴ | 3024 | 30,0 s · 1920x1080 · 30 i/s | 38 699 067 | 36,29 | [video.mp4](fable-5.2/xhigh/run-1/video.mp4) ⁷ | | | | | | |
 
 ² Run refait : le premier Sonnet 5.5 low run-1 avait consulté le dossier partagé du projet.
 
 ³ Pendant ce run, la mémoire du projet contenait une note technique de rendu d'un autre run (Fable 5.2 high), probablement vue par le participant après la compaction de son contexte (voir metrics.json).
 
 Les runs medium run-1 avaient accès à une partie des règles du comparatif.
+
+⁴ Xhigh : durée brute, de la création de la session au dernier message sur le film. Les pauses de quota et l'attente de vos réponses n'ont pas été relevées, donc la durée peut être plus longue que le temps de travail réel.
+⁵ Opus 5.5 xhigh : vidéo d'origine de 125 Mo, ré-encodée au dépôt à 86,3 Mo, sans changer la résolution, la cadence ni la durée.
+⁶ Sonnet 5.5 et Opus 5.5 xhigh : un appel d'écriture dans la mémoire du projet figure dans la fiche, en fin de film. Contenu non relu.
+⁷ Fiche : Sonnet, Opus et Fable tournent avec la fenêtre de contexte 1M ([1m]), Haiku non.
+
+Les tokens et l'équivalent API des runs xhigh sont relevés après le dépôt, qui y figure pour une petite part. Équivalent API total des quatre runs xhigh : 65,32 USD.
 
 ## Par combinaison
 
@@ -44,3 +55,7 @@ Les runs medium run-1 avaient accès à une partie des règles du comparatif.
 | Sonnet 5.5 | high | 1/3 | 3415 | |
 | Opus 5.5 | high | 1/3 | 4545 | |
 | Fable 5.2 | high | 1/3 | 3917 | |
+| Haiku 5.5 | xhigh | 1/3 | 2452 | |
+| Sonnet 5.5 | xhigh | 1/3 | 5364 | |
+| Opus 5.5 | xhigh | 1/3 | 5750 | |
+| Fable 5.2 | xhigh | 1/3 | 6526 | |

@@ -1,0 +1,47 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-haiku-5-5",
+  "effort": "xhigh",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "d9d3e65"
+  },
+  "thread": "Cinématique 1",
+  "thread_id": null,
+  "session_id": "session_0134j7sUnmoXwCJRBa9sY4zY",
+  "statut": "ok",
+  "debut": "2026-12-16T16:07:20Z",
+  "fin": "2026-12-16T16:48:12Z",
+  "duree_totale_s": null,
+  "duree_brute_s": 2452,
+  "attente_reponses_erwann_s": null,
+  "tokens": {
+    "input": 122,
+    "output": 211113,
+    "cache_read": 16214762,
+    "cache_write": 302435,
+    "total": 16728432,
+    "source": "fiche de session, relevée après le dépôt"
+  },
+  "equivalent_api_usd": 1.35192078,
+  "lignes_de_code": 1374,
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "taille_octets": 75402530,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = création de la session (fiche), fin = dernier message du participant sur le film, juste avant le début du dépôt.",
+    "duree_totale_s est null : les pauses de quota et l'attente de réponses ne sont pas relevées dans les événements. duree_brute_s = fin - début, dépôt compris si celui-ci suit le film.",
+    "tokens et équivalent API relevés sur la fiche après le dépôt : le dépôt est inclus, faiblement.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, .gitignore, fichiers lock, vendor/, node_modules et bibliothèques copiées.",
+    "effort xhigh vérifié dans la fiche de session (effort_level=xhigh).",
+    "Fiche : modèle sans suffixe [1m] (Sonnet, Opus et Fable : fenêtre 1M)."
+  ]
+}
