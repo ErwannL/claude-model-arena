@@ -1,0 +1,16 @@
+{
+  "name": "feux-de-detresse",
+  "version": "1.0.0",
+  "description": "Cinématique 3D de 30 secondes, entièrement générée par le code (three.js, Web Audio)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "view": "node serve.mjs",
+    "render": "node render.mjs",
+    "preview": "node preview.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0"
+  }
+}

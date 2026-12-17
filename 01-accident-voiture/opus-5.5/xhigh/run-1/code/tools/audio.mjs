@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+import { serve } from '../serve.mjs';
+import path from 'node:path';
+import fs from 'node:fs';
+const out = process.argv[2] || '/tmp/pv/sound.wav';
+const srv = await serve(path.resolve('web'));
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const p = await b.newPage({ viewport: { width: 320, height: 180 } });
+p.on('pageerror', e => console.log('pageerror:', e.message));
+p.on('console', m => { const s = m.text(); if (!/GPU stall|GL Driver|404/.test(s)) console.log('console:', s); });
+await p.goto(`http://127.0.0.1:${srv.address().port}/index.html?capture=1&w=320&h=180`);
+await p.waitForFunction('window.CINE && window.CINE.ready', null, { timeout: 120000 });
+const t0 = Date.now();
+const b64 = await p.evaluate(() => window.CINE.audioWav());
+fs.writeFileSync(out, Buffer.from(b64, 'base64'));
+console.log('audio', out, ((Date.now() - t0) / 1000).toFixed(1) + 's');
+await b.close(); srv.close();
