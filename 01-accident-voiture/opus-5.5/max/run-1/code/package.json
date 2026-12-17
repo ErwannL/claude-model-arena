@@ -1,0 +1,18 @@
+{
+  "name": "bolide",
+  "version": "1.0.0",
+  "description": "BOLIDE — cinématique 3D procédurale de 30 secondes (three.js, son de synthèse)",
+  "scripts": {
+    "serve": "node tools/server.js 8080",
+    "audio": "node tools/audio.js build/audio.wav",
+    "frames": "node tools/render.js frames",
+    "encode": "node tools/render.js encode"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.187.0"
+  },
+  "type": "module"
+}
