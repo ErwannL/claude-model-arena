@@ -1,0 +1,67 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-sonnet-5-5",
+  "effort": "max",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "e6cafda"
+  },
+  "thread": "Cinématique 6",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTS4E3v5cLoVJp72fooR9Zwh2",
+  "session_id": "session_0134j7sSkTLJBcp9oviUSJwT",
+  "statut": "ok",
+  "debut": "2026-12-17T14:43:55Z",
+  "fin": "2026-12-17T17:05:45Z",
+  "duree_totale_s": 8510,
+  "duree_brute_s": 8510,
+  "attente_reponses_erwann_s": 0,
+  "pauses_quota": {
+    "nombre": 0,
+    "total_s": 0,
+    "detail": "Aucune pause de quota : aucun message de limite d'usage dans le thread, et le film tient en un seul tour continu (duration_ms de l'événement result cohérent avec la durée brute)."
+  },
+  "tokens": {
+    "input": 9078,
+    "output": 820888,
+    "cache_read": 66391377,
+    "cache_write": 1141747,
+    "total": 68363090,
+    "source": "modelUsage cumulé de l'événement result de fin du film (2026-12-17T17:05:47Z), dépôt exclu"
+  },
+  "equivalent_api_usd": 19.4233022,
+  "fiche_apres_depot": {
+    "input": 9102,
+    "output": 865188,
+    "cache_read": 68415275,
+    "cache_write": 1296257,
+    "total": 70585822,
+    "equivalent_api_usd": 20.69585954,
+    "note": "pour référence, dépôt inclus"
+  },
+  "lignes_de_code": 4299,
+  "moteur": "WebGL pur",
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "taille_octets": 35871894,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = création de la session (fiche), fin = dernier message du participant sur le film, avant le message de dépôt. Heures en UTC.",
+    "Attente de réponse humaine : aucune. Le participant n'a reçu aucun message entre le prompt et la fin du film (fil du thread vérifié).",
+    "duree_totale_s = duree_brute_s - pauses de quota.",
+    "tokens et équivalent API mesurés jusqu'à la fin du film (événement result), dépôt exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, INTENTION.md, .gitignore, fichiers lock, vendor/, node_modules, bibliothèques copiées et données générées.",
+    "effort max vérifié dans la fiche de session (effort_level=max).",
+    "code/out/ (sim.json, *_params.json, film_track.json, audio.wav : données générées par le code) exclu du compte de lignes.",
+    "Rien ne manque : les 42 fichiers de code/ (README.md, index.html, 19 dans src/, 16 dans tools/, 5 dans out/) portent les mêmes noms que dans le dossier partagé.",
+    "Fiche : modèle claude-sonnet-5-5[1m] (fenêtre 1M).",
+    "Le message de dépôt est parti à 20:17Z, plus de 3 h après la fin du film, par un retard du coordinateur ; ce temps est hors durée et hors tokens.",
+    "Le participant a écrit deux notes dans la mémoire du projet (fin de film et dépôt), supprimées avec l'accord d'Erwann avant le run suivant."
+  ]
+}

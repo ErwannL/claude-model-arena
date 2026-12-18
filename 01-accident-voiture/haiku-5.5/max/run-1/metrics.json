@@ -1,0 +1,65 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-haiku-5-5",
+  "effort": "max",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "4f39e31"
+  },
+  "thread": "Cinématique 5",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSFCETc23jQvTEENCkRwYaPp",
+  "session_id": "session_0134j7sX22aGLKS1VfGHb2Bp",
+  "statut": "ok",
+  "debut": "2026-12-17T13:18:59Z",
+  "fin": "2026-12-17T14:35:48Z",
+  "duree_totale_s": 4609,
+  "duree_brute_s": 4609,
+  "attente_reponses_erwann_s": 0,
+  "pauses_quota": {
+    "nombre": 0,
+    "total_s": 0,
+    "detail": "Aucune pause de quota : aucun message de limite d'usage dans le thread, et le film tient en un seul tour continu (duration_ms de l'événement result cohérent avec la durée brute)."
+  },
+  "tokens": {
+    "input": 2354,
+    "output": 485755,
+    "cache_read": 33286342,
+    "cache_write": 591827,
+    "total": 34366278,
+    "source": "modelUsage cumulé de l'événement result de fin du film (2026-12-17T14:35:53Z), dépôt exclu"
+  },
+  "equivalent_api_usd": 3.12166535,
+  "fiche_apres_depot": {
+    "input": 2372,
+    "output": 530317,
+    "cache_read": 36275351,
+    "cache_write": 648095,
+    "total": 37456135,
+    "equivalent_api_usd": 3.44152168,
+    "note": "pour référence, dépôt inclus"
+  },
+  "lignes_de_code": 2012,
+  "moteur": "three.js",
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "taille_octets": 71544968,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = création de la session (fiche), fin = dernier message du participant sur le film, avant le message de dépôt. Heures en UTC.",
+    "Attente de réponse humaine : aucune. Le participant n'a reçu aucun message entre le prompt et la fin du film (fil du thread vérifié).",
+    "duree_totale_s = duree_brute_s - pauses de quota.",
+    "tokens et équivalent API mesurés jusqu'à la fin du film (événement result), dépôt exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, INTENTION.md, .gitignore, fichiers lock, vendor/, node_modules, bibliothèques copiées et données générées.",
+    "effort max vérifié dans la fiche de session (effort_level=max).",
+    "code/vendor/three/ (three.js copié, 513 fichiers) exclu du compte de lignes. Three.js est permis (règle d'Erwann du 17/12, valable pour tous les runs).",
+    "Fiche : modèle claude-haiku-5-5 sans suffixe [1m] ; Sonnet, Opus et Fable tournent avec la fenêtre 1M.",
+    "Le participant a lu la mémoire du projet au démarrage ; elle avait été vidée avant le lancement (vérifié par le coordinateur à 13:15Z). Il y a écrit une note en fin de film (cinematique-rendu.md), supprimée avec l'accord d'Erwann avant le run suivant."
+  ]
+}

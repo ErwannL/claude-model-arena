@@ -1,0 +1,67 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-opus-5-5",
+  "effort": "max",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "b426699"
+  },
+  "thread": "Cinématique 7",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTSSgY2R1VGNvzfnwkuhznuXj",
+  "session_id": "session_0134j7sT5fzT8WTpUTvU6DoY",
+  "statut": "ok",
+  "debut": "2026-12-17T20:30:25Z",
+  "fin": "2026-12-17T22:48:53Z",
+  "duree_totale_s": 8308,
+  "duree_brute_s": 8308,
+  "attente_reponses_erwann_s": 0,
+  "pauses_quota": {
+    "nombre": 0,
+    "total_s": 0,
+    "detail": "Aucune pause de quota : aucun message de limite d'usage dans le thread, et le film tient en un seul tour continu (duration_ms de l'événement result cohérent avec la durée brute)."
+  },
+  "tokens": {
+    "input": 15227,
+    "output": 541524,
+    "cache_read": 58696921,
+    "cache_write": 951936,
+    "total": 60205608,
+    "source": "modelUsage cumulé de l'événement result de fin du film (2026-12-17T22:48:55Z), dépôt exclu"
+  },
+  "equivalent_api_usd": 30.2275792,
+  "fiche_apres_depot": {
+    "input": 15258,
+    "output": 563446,
+    "cache_read": 64108630,
+    "cache_write": 1331420,
+    "total": 66018754,
+    "equivalent_api_usd": 34.79320675,
+    "note": "pour référence, dépôt inclus"
+  },
+  "lignes_de_code": 4562,
+  "moteur": "three.js",
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "taille_octets": 60817194,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = création de la session (fiche), fin = dernier message du participant sur le film, avant le message de dépôt. Heures en UTC.",
+    "Attente de réponse humaine : aucune. Le participant n'a reçu aucun message entre le prompt et la fin du film (fil du thread vérifié).",
+    "duree_totale_s = duree_brute_s - pauses de quota.",
+    "tokens et équivalent API mesurés jusqu'à la fin du film (événement result), dépôt exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, INTENTION.md, .gitignore, fichiers lock, vendor/, node_modules, bibliothèques copiées et données générées.",
+    "effort max vérifié dans la fiche de session (effort_level=max).",
+    "three.js installé par npm (package.json), sans copie dans code/. code/INTENTION.md (copie) exclu du compte de lignes.",
+    "Rien ne manque : les 34 fichiers de bolide/source/ sont identiques octet pour octet à code/.",
+    "Fin = livraison du film dans le thread (22:48:53Z), avant le message de dépôt (22:48:59Z).",
+    "Fiche : modèle claude-opus-5-5[1m] (fenêtre 1M).",
+    "Le participant a écrit une note dans la mémoire du projet à 22:13Z et l'a effacée lui-même au dépôt ; dossier partagé bolide/ supprimé avec l'accord d'Erwann avant le run suivant."
+  ]
+}

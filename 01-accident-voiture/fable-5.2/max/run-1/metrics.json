@@ -1,0 +1,71 @@
+{
+  "test": "01-accident-voiture",
+  "modele": "claude-fable-5-2",
+  "effort": "max",
+  "essai": 1,
+  "depot": {
+    "branche": "main",
+    "commit": "0f17a27"
+  },
+  "thread": "Cinématique 8",
+  "thread_id": "cmsg_01PH6bHdjq7gShzwkqkZJoTS6jgia9HQUHQQMoVpUiUWS2",
+  "session_id": "session_0134j7sT14ujkddxBfSTksYK",
+  "statut": "ok",
+  "debut": "2026-12-18T08:49:50Z",
+  "fin": "2026-12-18T12:58:07Z",
+  "duree_totale_s": 11554,
+  "duree_brute_s": 14897,
+  "attente_reponses_erwann_s": 0,
+  "pauses_quota": {
+    "nombre": 1,
+    "total_s": 3343,
+    "detail": [
+      {
+        "debut": "2026-12-18T10:26:11Z",
+        "fin": "2026-12-18T11:21:54Z",
+        "duree_s": 3343,
+        "source": "début = message de limite d'usage dans le thread (« I've hit my usage limit », remise à zéro annoncée à 11:20:00Z) ; fin = reprise du travail, début du tour suivant (événement result de 12:58:10Z : duration_ms 5 776 487, soit un début à 11:21:54Z). Aucune activité du participant entre les deux."
+      }
+    ]
+  },
+  "tokens": {
+    "input": 28210,
+    "output": 721508,
+    "cache_read": 58973454,
+    "cache_write": 1208944,
+    "total": 60932116,
+    "source": "modelUsage cumulé de l'événement result de fin du film (2026-12-18T12:58:10Z), dépôt exclu"
+  },
+  "equivalent_api_usd": 60.1279388,
+  "fiche_apres_depot": {
+    "input": 28237,
+    "output": 749472,
+    "cache_read": 62488878,
+    "cache_write": 1250994,
+    "total": 64517581,
+    "equivalent_api_usd": 62.63423963,
+    "note": "pour référence, dépôt inclus"
+  },
+  "lignes_de_code": 3871,
+  "moteur": "WebGL pur",
+  "video": {
+    "duree_s": 30.0,
+    "largeur": 1920,
+    "hauteur": 1080,
+    "images_par_seconde": 30.0,
+    "images": 900,
+    "taille_octets": 43875164,
+    "mesure": "ffprobe"
+  },
+  "relance_infrastructure": false,
+  "notes": [
+    "debut = création de la session (fiche), fin = dernier message du participant sur le film, avant le message de dépôt. Heures en UTC.",
+    "Attente de réponse humaine : aucune. Le participant n'a reçu aucun message entre le prompt et la fin du film (fil du thread vérifié).",
+    "duree_totale_s = duree_brute_s - pauses de quota.",
+    "tokens et équivalent API mesurés jusqu'à la fin du film (événement result), dépôt exclu.",
+    "lignes_de_code = lignes des fichiers source dans code/, hors README, INTENTION.md, .gitignore, fichiers lock, vendor/, node_modules, bibliothèques copiées et données générées.",
+    "effort max vérifié dans la fiche de session (effort_level=max).",
+    "Fiche : modèle claude-fable-5-2[1m] (fenêtre 1M).",
+    "Code vérifié au dépôt : les 20 fichiers de code du dossier partagé correspondent aux 20 de code/ ; seul belvedere-source.zip (archive des mêmes fichiers) n'est pas dans le repo."
+  ]
+}
