@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Belvédère — cinématique 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #9aa; font: 13px/1.4 system-ui, sans-serif; overflow: hidden; }
+  #c { position: absolute; inset: 0; margin: auto; max-width: 100vw; max-height: 100vh; aspect-ratio: 16/9; width: 100vw; height: auto; background: #000; }
+  #hud { position: absolute; left: 12px; bottom: 10px; opacity: .7; user-select: none; }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #c02a1b; transform-origin: 0 50%; transform: scaleX(0); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div><div id="bar"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
